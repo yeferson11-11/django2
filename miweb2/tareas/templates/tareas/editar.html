@@ -1,0 +1,16 @@
+<h1>editar tarea</h1>
+
+<form method="POST">
+     {% crsf_token %}
+    <input type="text" name="titulo" value="{{tarea.titulo}}">
+    <br>
+    <textarea name="descripcion">{{titulo.descripcion}}</textarea>
+    <br>
+    <label>
+        completada:
+        <input type=checkbox" name="estado" {% if tarea.estado %}checked{% endif %}>
+
+    </label>
+
+    <button type="sudmit">actualizar</button>
+</form>

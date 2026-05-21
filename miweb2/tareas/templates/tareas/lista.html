@@ -1,0 +1,19 @@
+<h1> lista de tareas </h1>
+<a href="/crear/">crear tarea</a>
+<a href="/completadas/">completadas</a>
+
+<ul>
+    {% for tarea in tareas %}
+    <li>
+        <b>{{tarea.titulo}}</b> - {{tarea.descripcion}}
+        {% if tarea.estado %}
+          **  completada
+        {% else %}
+          xx pendiente
+        {% endif %}
+
+        <a href="/editar/{{tarea.id}}/">editar</a>
+        <a href="/eliminar/{{tarea.id}}/">eliminar</a>
+    </li>
+    {% endfor %}
+</ul>
